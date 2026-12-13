@@ -2,10 +2,10 @@
 
 _pkgbase=hp-rgb-lighting
 pkgname=${_pkgbase}-dkms
-pkgver=$(grep -oP 'PACKAGE_VERSION="\K[^"]+' dkms.conf)
+pkgver=2.8.2
 pkgrel=0
-pkgdesc="Standalone custom keyboard RGB lighting controller for HP laptops (Omen/Victus) on Linux"
-url="https://github.com/yunusemreyl/hp-rgb-lighting"
+pkgdesc="Standalone custom keyboard RGB, lightbar, and Windows-key lock companion driver for HP laptops (Omen/Victus) on Linux"
+url="https://github.com/omenspace/hp-rgb-lighting"
 license=("GPL")
 arch=('x86_64')
 depends=('glibc' 'dkms')

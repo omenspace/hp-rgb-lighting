@@ -13,7 +13,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 MODNAME="hp-rgb-lighting"
-MODVER=$(grep -oP 'PACKAGE_VERSION="\K[^"]+' dkms.conf 2>/dev/null || echo "1.5.1")
+MODVER=$(grep -oP 'PACKAGE_VERSION="\K[^"]+' dkms.conf 2>/dev/null || echo "2.8.2")
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Shared Machine Owner Key directory for Secure Boot
@@ -301,7 +301,8 @@ do_install() {
 
     echo ""
     info "The module will be automatically rebuilt on kernel updates via DKMS."
-    info "Device interface:  /sys/devices/platform/hp-rgb-lighting"
+    info "LED interfaces:    /sys/class/leds/hp::kbd_backlight, hp::kbd_zoned_backlight-*, hp::lightbar-*, omen::kbd_backlight"
+    info "Platform sysfs:    /sys/devices/platform/hp-rgb-lighting/win_lock"
     echo ""
 }
 

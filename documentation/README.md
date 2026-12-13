@@ -29,8 +29,10 @@ The `hp-rgb-lighting` driver establishes a platform device and exposes a clean i
 
 | Path / Yol | Access / Erişim | Description / Açıklama | Values / Değerler |
 | :--- | :--- | :--- | :--- |
-| `.../zone0` to `.../zone7` | Read / Write | RGB Keyboard zones / RGB Klavye bölgeleri | 24-bit Hex RGB (e.g. `FF0000` for Red) |
-| `.../brightness` | Read / Write | Backlight Master Toggle / Ana Parlaklık Anahtarı | `1` (ON/Açık), `0` (OFF/Kapalı) |
-| `.../win_lock` | Read / Write | Gaming Key (Win Lock) / Oyun Tuşu (Win Kilidi) | `1` (Locked/Kilitli), `0` (Unlocked/Açık) |
+| `/sys/class/leds/hp::kbd_zoned_backlight-*` | Read / Write | Multicolor 4-zone RGB (`left`, `center`, `right`, `wasd`) | `R G B` (`multi_intensity`) + `0–255` (`brightness`) |
+| `/sys/class/leds/hp::kbd_backlight` | Read / Write | Single-zone RGB keyboard backlight | `R G B` (`multi_intensity`) + `0–255` (`brightness`) |
+| `/sys/class/leds/hp::lightbar-{0..3}` | Read / Write | Chassis lightbar zones | `R G B` (`multi_intensity`) + `0–255` (`brightness`) |
+| `/sys/class/leds/omen::kbd_backlight` | Read / Write | Desktop brightness slider sync | `0–100` |
+| `/sys/devices/platform/hp-rgb-lighting/win_lock` | Read / Write | Gaming Key (Win Lock) / Oyun Tuşu | `1` (Locked/Kilitli), `0` (Unlocked/Açık) |
 
-*System Path / Sistem Yolu:* `/sys/devices/platform/hp-rgb-lighting/`
+*Note: Legacy `zone0`–`zone7` sysfs attributes were replaced by standard Linux `led-class-multicolor` LEDs in v2.8.2 (`omenspace/hp-rgb-lighting`). The older documentation files under `docs/` cover historical sysfs usage.*

@@ -47,7 +47,7 @@
 
           meta = {
             description = "Linux kernel module for HP Laptops (standalone keyboard RGB lighting)";
-            homepage = "https://github.com/yunusemreyl/hp-rgb-lighting";
+            homepage = "https://github.com/omenspace/hp-rgb-lighting";
             license = lib.licenses.gpl2;
             maintainers = with lib.maintainers; [ ern775 ];
             platforms = lib.platforms.linux;
